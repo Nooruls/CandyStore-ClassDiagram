@@ -7,7 +7,10 @@ class PaymentMethod:
     def process_payment(self, amount: float) -> bool:
         """Abstract method to process payments."""
         raise NotImplementedError
-
+    
+    def validate_amount(self, amount: float) -> bool:
+        """Check that amount is greater than zero."""
+        return amount > 0
 
 class CreditCard(PaymentMethod):
     """Implements credit card payment."""
@@ -34,3 +37,22 @@ class PayPal(PaymentMethod):
         """Process a PayPal payment."""
         print(f"Processing PayPal payment of ${amount:.2f} from {self.email}...")
         return True
+    
+class ApplePay(PaymentMethod):
+    """Implements Apple Pay payment."""
+
+    def __init__(self, device_id: str):
+        super().__init__("Apple Pay")
+        self.device_id = device_id
+
+    def process_payment(self, amount: float) -> bool:
+        """Process an Apple Pay payment."""
+        print(f"Processing Apple Pay payment of ${amount:.2f} from device {self.device_id}...")
+        return True
+    
+
+def validate_amount(self, amount: float) -> bool:
+    """Return True when amount > 0; otherwise False."""
+    return amount > 0
+
+
